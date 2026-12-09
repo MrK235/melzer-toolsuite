@@ -41,6 +41,8 @@ jobs:
           fi
       - name: GitHub Pages konfigurieren
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Website-Dateien vorbereiten
         run: node scripts/build-site.mjs
       - name: Pages-Artefakt hochladen
