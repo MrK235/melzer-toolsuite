@@ -1,0 +1,26 @@
+[
+  {
+    "id": "rohr-runner",
+    "name": "RohrRunner",
+    "category": "Planung",
+    "description": "Rohrnetze zeichnen, Betriebspunkte prüfen und Ergebnisse nachvollziehen.",
+    "href": "tools/rohr-runner/",
+    "symbol": "RR"
+  },
+  {
+    "id": "f-gase-navigator",
+    "name": "F-Gase Navigator",
+    "category": "F-Gase",
+    "description": "Vorprüfung zu Dichtheitskontrolle, Service und Neuanlagen.",
+    "href": "tools/f-gase-navigator/",
+    "symbol": "F-G"
+  },
+  {
+    "id": "pdf-plan-messwerkzeug",
+    "name": "PDF Plan-Messwerkzeug",
+    "category": "Pläne",
+    "description": "PDF- und DXF-Pläne kalibrieren und Strecken maßstabsgetreu messen.",
+    "href": "tools/pdf-plan-messwerkzeug/",
+    "symbol": "PDF"
+  }
+]
