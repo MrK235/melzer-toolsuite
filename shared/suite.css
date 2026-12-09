@@ -30,12 +30,16 @@ button { font: inherit; }
 .masthead { background: var(--suite-panel); border-top: 5px solid #273a69; border-bottom: 1px solid var(--suite-line); }
 .masthead-inner { width: min(1180px, 100%); min-height: 94px; margin: auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 18px; color: inherit; text-decoration: none; }
+.brand-logo { display: inline-flex; align-items: center; justify-content: center; }
 .brand img { display: block; width: auto; height: 58px; max-width: min(48vw, 320px); object-fit: contain; }
+html[data-theme="dark"] .brand-logo { padding: 7px 10px; border: 1px solid #425887; border-radius: 10px; background: #273a69; }
+html[data-theme="dark"] .brand img, html[data-theme="dark"] .suite-nav-brand img { filter: brightness(0) invert(1); }
 .brand-copy { display: grid; gap: 2px; }
 .brand-copy strong { color: var(--suite-brand-dark); font-size: 21px; letter-spacing: -.025em; }
 .eyebrow { color: #8291aa; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
 .suite-label { color: var(--suite-muted); font-size: 13px; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
+.theme-control { display: inline-flex; align-items: center; gap: 7px; color: var(--suite-muted); font-size: 13px; font-weight: 650; }
 .theme-toggle, .pwa-install { border: 1px solid var(--suite-line); border-radius: 8px; padding: 8px 11px; background: var(--suite-panel); color: var(--suite-ink); cursor: pointer; font-size: 13px; font-weight: 650; }
 .theme-toggle:hover, .pwa-install:hover { background: var(--suite-soft); }
 .theme-glyph { margin-right: 5px; }
