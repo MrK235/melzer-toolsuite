@@ -4,7 +4,7 @@
     "name": "RohrRunner",
     "category": "Planung",
     "description": "Rohrnetze zeichnen, Betriebspunkte prüfen und Ergebnisse nachvollziehen.",
-    "href": "tools/rohr-runner/",
+    "href": "https://mrk235.github.io/RohrRunner/",
     "symbol": "RR"
   },
   {
@@ -12,7 +12,7 @@
     "name": "F-Gase Navigator",
     "category": "F-Gase",
     "description": "Vorprüfung zu Dichtheitskontrolle, Service und Neuanlagen.",
-    "href": "tools/f-gase-navigator/",
+    "href": "https://mrk235.github.io/f-gas-navigator/",
     "symbol": "F-G"
   },
   {
@@ -20,7 +20,7 @@
     "name": "PDF Plan-Messwerkzeug",
     "category": "Pläne",
     "description": "PDF- und DXF-Pläne kalibrieren und Strecken maßstabsgetreu messen.",
-    "href": "tools/pdf-plan-messwerkzeug/",
+    "href": "https://mrk235.github.io/pdf-plan-messwerkzeug/",
     "symbol": "PDF"
   }
 ]

@@ -1,28 +1,24 @@
 # MELZER ToolSuite
 
-Gemeinsame MELZER-Startseite für RohrRunner, F-Gase Navigator und PDF Plan-Messwerkzeug. Die Tools bleiben eigenständige Browser-Anwendungen und liegen unter stabilen Unterpfaden.
+Zentrale MELZER-Startseite für eigenständige Browser-Anwendungen. Der Hub verlinkt auf die GitHub-Pages-Seite jedes Werkzeugs und lässt sich selbst als PWA installieren.
 
 ## Struktur
 
 - `index.html` – ToolSuite-Startseite
-- `tools.json` – Einträge für die Werkzeugkarten
-- `shared/` – MELZER-Logo und gemeinsame Gestaltung der Startseite und Navigation
-- `tools/rohr-runner/` – RohrRunner-Webanwendung und Desktop-Quellprojekt
-- `tools/f-gase-navigator/` – F-Gase Navigator
-- `tools/pdf-plan-messwerkzeug/` – PDF-/DXF-Messwerkzeug
+- `tools.json` – Titel, Kurzbeschreibung und Ziel-URL jeder Anwendung
+- `shared/` – Logo, Gestaltung, Theme- und PWA-Code
+- `icons/` – Installationssymbole der ToolSuite
 - `scripts/build-site.mjs` – erstellt das auf Web-Dateien begrenzte Pages-Paket
 - `.github/workflows/pages.yml` – Deployment nach GitHub Pages
-- `.github/workflows/legal-monitor.yml` – EUR-Lex-Prüfstatus des Navigators aktuell halten
 
 ## Neues Werkzeug ergänzen
 
-1. Eigenständige Anwendung unter `tools/<kurzer-name>/` ablegen.
-2. Einstiegspunkt, Ressourcen und Installationspfade relativ zum Werkzeugordner halten.
-3. Veröffentlichungsdateien in `scripts/build-site.mjs` ergänzen.
-4. Einen Eintrag mit `id`, `name`, `category`, `description`, `href` und `symbol` in `tools.json` aufnehmen.
-5. Den Pages-Build ausführen und die App unter ihrem Unterpfad prüfen.
+1. Eigenes Repository für das neue Werkzeug anlegen und dort eine eigene Pages-Veröffentlichung einrichten.
+2. Die Anwendung unabhängig versionieren und deployen.
+3. Einen Eintrag mit `id`, `name`, `category`, `description`, `href` und `symbol` in `tools.json` ergänzen.
+4. Den Hub veröffentlichen. Er verlinkt anschließend auf die eigenständige Anwendung.
 
-Die Startseite erzeugt ihre Karten aus `tools.json`. So bleiben Navigation und Inhalte einfach erweiterbar.
+Die Startseite erzeugt ihre Karten aus `tools.json`. Änderungen an einem Werkzeug müssen dadurch nicht den Hub deployen. Für frühere URLs unter `/tools/<id>/` erzeugt der Build Weiterleitungen.
 
 ## Lokal ansehen
 
@@ -32,18 +28,18 @@ Im Repository-Stamm starten:
 node serve.mjs
 ```
 
-Danach `http://localhost:8080` öffnen. Die Anwendungen benötigen HTTP/HTTPS für ihre Module und PWA-Funktionen.
+Danach `http://localhost:8080` öffnen. Die ToolSuite-PWA benötigt HTTP oder HTTPS für Installations- und Offline-Funktionen.
 
 ## GitHub Pages aktivieren
 
 Repository-Einstellungen unter **Settings → Pages → Build and deployment** auf **GitHub Actions** stellen. Pushes auf `main` und manuelle Workflow-Aufrufe erstellen und veröffentlichen das Pages-Artefakt.
 
-Der Workflow veröffentlicht nur die Website und die zur Laufzeit benötigten Tool-Dateien aus `dist-site/`; Arbeitsregeln, Tests und Desktop-Build-Dateien werden nicht als Pages-Artefakt aufgenommen.
+Der Workflow veröffentlicht den Hub aus `dist-site/`. Arbeitsregeln und Desktop-Build-Dateien werden nicht als Pages-Artefakt aufgenommen.
 
-## Plan-Messwerkzeug
+## Eigenständige Werkzeug-Repositories
 
-PDF.js und `dxf-parser` werden aktuell von CDNs geladen. Messungen und geladene Pläne werden durch das Tool im Browser verarbeitet; vor einer späteren Offline-Freigabe sollten die Bibliotheken lokal ausgeliefert und der Offline-Ablauf geprüft werden.
+- RohrRunner: `https://github.com/MrK235/RohrRunner`
+- F-Gase Navigator: `https://github.com/MrK235/f-gas-navigator`
+- PDF Plan-Messwerkzeug: `https://github.com/MrK235/pdf-plan-messwerkzeug`
 
-## Ursprungsprojekte
-
-Die Werkzeugordner wurden aus den MELZER-Arbeitsständen übernommen. Änderungen in diesem Suite-Repository werden nicht automatisch in die bisherigen separaten Repository-Kopien zurückgespielt.
+Jedes Werkzeug wird aus seinem eigenen Repository veröffentlicht. Der Hub enthält keine App-Kopien; neue Änderungen am Tool erscheinen über dessen eigene Pages-Veröffentlichung.
